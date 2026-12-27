@@ -57,12 +57,17 @@ function sprig(x,y,angle,size,base,tip){
   apex.position.y=99
   group.add(apex)
   scene.add(group)
-  stems.push({group,angle})
+  stems.push({group,angle,size})
 }
 sprig(15,-10,-.59,1.15,0x460066,0xfc35da)
 sprig(218,212,-.47,.82,0x33066e,0x738cff)
 sprig(144,43,-.32,1.08,0x8b145c,0xff6842)
 
+const drifting = Array.from({length:14},(_,i)=>{
+  const leaf=blade(26+i%4*6,6+i%3,6,0x610776,[0xff7543,0xed37da,0x778aff][i%3])
+  scene.add(leaf)
+  return leaf
+})
 let x=0,y=0,tx=0,ty=0
 function track(e){
   tx=e.clientX/innerWidth*2-1
@@ -77,9 +82,23 @@ function draw(time){
   card.style.setProperty('--rx',-2*y+'deg')
   card.style.setProperty('--ry',3*x+'deg')
   sun.position.x=-180+x*330
-  stems.forEach(({group,angle},i)=>{
+  const progress = reduced.matches ? 0 : T.MathUtils.clamp(scrollY/innerHeight,0,4)
+  const phase = progress*Math.PI
+  drifting.forEach((leaf,i)=>{
+    const t=(progress*(.72+i%3*.22)+i*.618)%1
+    leaf.visible=progress>0 && progress<4
+    leaf.position.set(34+(i*71)%228+25*Math.sin(7*t+i),410-480*t,80+i*3)
+    leaf.rotation.set(t*5+i,t*9+i,6*t+i)
+    leaf.scale.setScalar(Math.min(1,progress*4,(4-progress)*4))
+  })
+  stems.forEach(({group,angle,size},i)=>{
+    const pulse=Math.sin(phase)*Math.sin(phase+i*.65)
+    group.scale.setScalar(size*(1+.24*pulse))
+    group.children.slice(1).forEach((leaf,j)=>{
+      leaf.rotation.x=.98*Math.sin(phase)*Math.sin(phase-j*.18+i)
+    })
     const breeze=reduced.matches?0:Math.sin(time*.0013+i)*.045
-    group.rotation.set(.22*y+breeze,.48*x+breeze,angle+breeze-.11*x)
+    group.rotation.set(.22*y+breeze,.48*x+breeze,angle+breeze-.11*x+.35*pulse)
   })
   renderer.render(scene,camera)
 }

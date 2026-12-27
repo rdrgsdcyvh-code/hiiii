@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<div class="stage"><main>
   <div class="garden"><img src="assets/leaves.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   <script type="module" src="garden.js"></script>
   <a class="logo" href="#home"><i></i>Your Logo</a>
@@ -23,8 +23,8 @@
   <div class="dots" role="group" aria-label="Slides">
     <a href="#home" aria-label="Home"></a><a href="#about" aria-label="About"></a><a href="#shop" aria-label="Shop"></a><a href="#products" aria-label="Products"></a>
   </div>
-</main>
-<footer>designed by <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M11 4V2h3v2h-1v2q4 0 7 3l2-1 1 3-2 1c1 12-19 12-18 0l-2-1 1-3 2 1q3-3 7-3z"/><ellipse cx="12" cy="13" rx="8" ry="4.5" fill="#333"/><circle fill="white" cx="9" cy="13" r="2"/><circle fill="white" cx="15" cy="13" r="2"/></svg><b>freepik</b></footer>
+<a class="next" href="#about">Scroll ↓</a></main>
+<footer>designed by <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M11 4V2h3v2h-1v2q4 0 7 3l2-1 1 3-2 1c1 12-19 12-18 0l-2-1 1-3 2 1q3-3 7-3z"/><ellipse cx="12" cy="13" rx="8" ry="4.5" fill="#333"/><circle fill="white" cx="9" cy="13" r="2"/><circle fill="white" cx="15" cy="13" r="2"/></svg><b>freepik</b></footer></div>
 <script>
 const section = document.querySelector('section')
 const home = section.innerHTML
@@ -34,8 +34,18 @@ const pages = {
   products: ['Our products','Tropical','Collection','Explore our three botanical prints in violet, coral and indigo.', 'Enquire now','contact'],
   contact: ['Contact','Get in','Touch','For print enquiries, include your preferred color and size in your email.', 'Email us','mailto:hello@example.com']
 }
-function render() {
-  const key = Object.hasOwn(pages,location.hash.slice(1)) ? location.hash.slice(1) : 'home'
+const keys = ['home',...Object.keys(pages)]
+const stage = document.querySelector('.stage')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let current = -1
+function render(index) {
+  if (current === index) return
+  current = index
+  const key = keys[index]
+  const next = document.querySelector('.next')
+  next.href = '#' + keys[(index+1)%keys.length]
+  next.textContent = index===4 ? 'Top ↑' : 'Scroll ↓'
+  if (!motion.matches) section.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:420})
   section.innerHTML = home
   if (pages[key]) {
     const [label,title,bold,copy,action,target] = pages[key]
@@ -51,8 +61,30 @@ function render() {
     else link.removeAttribute('aria-current')
   })
 }
-window.addEventListener('hashchange',render)
-render()
+
+function updateScroll(){
+  const progress = Math.min(4,Math.max(0,scrollY/innerHeight))
+  render(Math.round(progress))
+  stage.style.setProperty('--zoom',motion.matches?1:1+.12*Math.sin(progress*Math.PI)**2)
+}
+function navigate(smooth){
+  const index = Math.max(0,keys.indexOf(location.hash.slice(1)))
+  scrollTo({top:index*innerHeight,behavior:smooth && !motion.matches?'smooth':'instant'})
+  updateScroll()
+}
+document.addEventListener('click',event=>{
+  const link = event.target.closest('a[href^="#"]')
+  if (!link || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  if (location.hash !== link.hash) history.pushState(null,'',link.hash)
+  navigate(true)
+})
+window.addEventListener('popstate',()=>navigate(false))
+window.addEventListener('scroll',updateScroll,{passive:true})
+window.addEventListener('resize',updateScroll)
+motion.addEventListener('change',updateScroll)
+history.scrollRestoration='manual'
+navigate(false)
 </script>
 </body>
 </html>
