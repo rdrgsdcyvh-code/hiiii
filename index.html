@@ -3,34 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nature Landing Template</title>
+<title>Dehiwala Zoological Gardens · Wildlife Guide</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="stage"><main>
   <div class="garden"><img src="assets/leaves.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   <script type="module" src="garden.js"></script>
-  <a class="logo" href="#home"><i></i>Your Logo</a>
-  <nav aria-label="Main">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#shop">Shop Now</a><a href="#products">Products</a><a href="#contact">Contact</a>
+  <a class="logo" href="#home"><i></i>Dehiwala Zoo</a>
+  <div class="animal">
+    <img id="portrait" alt="Asian elephant" src="assets/elephant.webp">
+    <canvas id="model" aria-label="Rotate animal with arrow keys or drag" tabindex="0" hidden></canvas>
+    <button id="toggle" hidden>◇ View in 3D</button>
+  </div>
+  <nav aria-label="Wildlife trail">
+    <a href="#home">Elephant</a><a href="#leopard">Leopard</a><a href="#macaw">Macaw</a><a href="#flamingo">Flamingo</a><a href="#visit">Visit</a>
   </nav>
   <section aria-live="polite">
-    <small>Lorem ipsum</small>
-    <h1>Nature Landing<strong>Template</strong></h1>
-    <p>Lorem ipsum dolor sit amet, consec-<br>tetuer adipiscing elit, sed diam nonum-<br>my nibh euismod tincidunt ut laoreet</p>
-    <a class="action" href="#about">Learn more</a>
+    <small>01 / 04 · Asian elephant</small>
+    <h1>Dehiwala<strong>Zoological Gardens</strong></h1>
+    <p>Follow a wildlife trail through Dehiwala, Sri Lanka. Start with the Asian elephant, whose trunk can lift a log or pick up a single leaf.</p>
+    <a class="action" href="#leopard">Explore the trail →</a>
   </section>
   <div class="rain" aria-hidden="true"></div>
-<a class="next" href="#about">Scroll ↓</a></main>
+<a class="next" href="#leopard">Scroll ↓</a></main>
 </div>
 <script>
 const section = document.querySelector('section')
 const home = section.innerHTML
 const pages = {
-  about: ['About us','Inspired by','Nature','We turn the shapes of tropical leaves into colorful designs for your home.', 'View products','products'],
-  shop: ['Shop now','Botanical','Prints','Choose a print from our collection and contact us for sizes and availability.', 'View collection','products'],
-  products: ['Our products','Tropical','Collection','Explore our three botanical prints in violet, coral and indigo.', 'Enquire now','contact'],
-  contact: ['Contact','Get in','Touch','For print enquiries, include your preferred color and size in your email.', 'Email us','mailto:hello@example.com']
+  leopard: ['02 / 04 · Forests & scrub','Sri Lankan','Leopard','Look closely at the dark rosettes on its coat. Each leopard has a unique pattern that helps researchers identify it in camera trap photos.', 'Meet the macaw →','macaw'],
+  macaw: ['03 / 04 · Rainforest canopy','Scarlet','Macaw','Two toes point forward and two point back. This grip lets a macaw hold a nut in one foot while it cracks the shell with its curved beak.', 'Meet the flamingo →','flamingo'],
+  flamingo: ['04 / 04 · Shallow wetlands','Greater','Flamingo','A flamingo feeds with its bill upside down. Its tongue pumps water through tiny filters that trap algae and small crustaceans.', 'Plan your visit →','visit'],
+  visit: ['Dehiwala · Sri Lanka','Plan your','Visit','Find the entrance on Anagarika Dharmapala Mawatha, Dehiwala. Check current hours and ticket prices with the zoo before travelling.', 'Get directions ↗','https://www.google.com/maps/dir/?api=1&destination=Dehiwala+Zoological+Gardens+Sri+Lanka']
 }
 const keys = ['home',...Object.keys(pages)]
 const stage = document.querySelector('.stage')
@@ -39,6 +44,13 @@ let current = -1
 function render(index) {
   if (current === index) return
   current = index
+  const animal = ['elephant','leopard','macaw','flamingo','elephant'][index]
+  const portrait = document.querySelector('#portrait')
+  portrait.src = 'assets/' + animal + '.webp'
+  portrait.alt = animal
+  portrait.dataset.species = animal
+  window.dispatchEvent(new Event('species'))
+  if (!motion.matches) portrait.animate([{opacity:0,translate:'-10% 5%'},{opacity:1,translate:'0 0'}],{duration:550})
   const key = keys[index]
   const next = document.querySelector('.next')
   next.href = '#' + keys[(index+1)%keys.length]
@@ -52,7 +64,7 @@ function render(index) {
     section.querySelector('p').textContent = copy
     const link = section.querySelector('a')
     link.textContent = action
-    link.href = target.startsWith('mailto:') ? target : '#' + target
+    link.href = target.startsWith('https:') ? target : '#' + target
   }
   document.querySelectorAll('nav a').forEach(link => {
     if (link.hash === '#' + key) link.setAttribute('aria-current','page')
@@ -64,7 +76,7 @@ const rain = document.querySelector('.rain')
 const leaves = Array.from({length:20},(_,i)=>{
   const leaf = document.createElement('span')
   leaf.style[i%2?'right':'left'] = (i*7%10)*.72+'%'
-  leaf.style.setProperty('--color',['#ff6246','#e42dcb','#6969ff'][i%3])
+  leaf.style.setProperty('--color',['#ffa537','#70ad43','#1f925a'][i%3])
   leaf.style.fontSize = 65+i*13%55+'%'
   rain.append(leaf)
   return leaf

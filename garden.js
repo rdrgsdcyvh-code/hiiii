@@ -1,6 +1,6 @@
 import * as T from './assets/three.js'
 
-const canvas = document.querySelector('canvas')
+const canvas = document.querySelector('.garden canvas')
 const card = document.querySelector('.garden')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true})
@@ -108,3 +108,164 @@ function start(){
 }
 reduced.addEventListener('change',start)
 start()
+
+// Small sculpted wildlife models. Local +Z points toward the animal's nose.
+const viewer=document.querySelector('#model')
+const toggle=document.querySelector('#toggle')
+const portrait=document.querySelector('#portrait')
+const studio=new T.Scene()
+const lens=new T.PerspectiveCamera(36,1,.1,100)
+lens.position.set(0,.45,8)
+lens.lookAt(0,0,0)
+const keyLight=new T.DirectionalLight(0xffedce,2.3)
+keyLight.position.set(4,6,5)
+studio.add(keyLight,new T.HemisphereLight(0xffffff,0xafa8b5,2))
+const sphere=new T.SphereGeometry(1,32,22)
+const materials=new Map()
+function sculpt(kind){
+  const root=new T.Group()
+  function part(geometry,color){
+    if(!materials.has(color)) materials.set(color,new T.MeshStandardMaterial({color,roughness:.62}))
+    const mesh=new T.Mesh(geometry,materials.get(color))
+    root.add(mesh)
+    return mesh
+  }
+  function oval(c,x,y,z,w,h,d,tilt=0){
+    const m=part(sphere,c)
+    m.position.set(x,y,z)
+    m.scale.set(w,h,d)
+    m.rotation.x=tilt
+    return m
+  }
+  function curve(c,r,...points){
+    const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
+    part(new T.TubeGeometry(path,36,r,10,false),c)
+    for(const p of [points[0],points.at(-1)]) oval(c,...p,r,r,r)
+  }
+  const ink=0x281f29,cream=0xffefd1
+  function eye(x,y,z){
+    oval(ink,x,y,z,.095,.11,.095)
+    oval(0xffffff,x+.025,y+.04,z+.076,.026,.026,.026)
+  }
+  const sides=[-1,1]
+  if(kind==='elephant'){
+    const grey=0x8792ac
+    oval(grey,0,0,-.35,1,1,1.36)
+    oval(grey,0,.42,.95,.83,.87,.8)
+    for(const s of sides){
+      oval(grey,s*.87,.38,.84,.69,.83,.23).rotation.y=s*.38
+      oval(0xcc9195,s*.98,.38,.99,.44,.61,.105).rotation.y=s*.38
+      eye(s*.43,.43,1.61)
+      for(const z of [-1,.46]){
+        oval(grey,s*.58,-.84,z,.36,.82,.39)
+        for(const dx of [-.16,0,.16]) oval(cream,s*.58+dx,-1.45,z+.27,.09,.12,.09)
+      }
+    }
+    curve(grey,.22,[0,.28,1.54],[0,-.26,1.82],[0,-.85,2.05],[.24,-1,2.36],[.52,-.72,2.46])
+    curve(grey,.045,[0,.2,-1.6],[0,-.35,-1.78],[.16,-.87,-1.75])
+  }else if(kind==='leopard'){
+    const gold=0xe69835
+    oval(gold,0,0,-.25,.69,.72,1.53)
+    oval(gold,0,.49,1.12,.74,.71,.7)
+    for(const s of sides){
+      oval(gold,s*.52,1,1,.24,.26,.16)
+      oval(ink,s*.52,1.04,1.12,.15,.16,.07)
+      eye(s*.32,.59,1.73)
+      oval(cream,s*.18,.27,1.77,.26,.21,.17)
+      for(const z of [-1.1,.65]){
+        oval(gold,s*.42,-.62,z,.24,.81,.29)
+        oval(cream,s*.42,-1.31,z+.1,.26,.17,.34)
+      }
+      for(let j=0;j<7;j++){
+        const z=-1.45+j*.34
+        for(let k=0;k<4;k++){
+          const a=.6+k*.62+j%2*.18
+          const r=Math.sqrt(1-((z+.25)/1.53)**2)
+          oval(ink,s*.67*r*Math.sin(a),.7*r*Math.cos(a),z,.089,.094,.1)
+        }
+      }
+      for(let j=0;j<3;j++) oval(ink,s*(.12+j*.14),.93-j*.035,1.66-j*.04,.053,.065,.06)
+    }
+    oval(ink,0,.4,1.94,.12,.08,.07)
+    curve(gold,.103,[0,.12,-1.6],[0,-.48,-2.04],[.7,-.75,-2.35],[1.05,-.22,-2.4])
+    oval(ink,1.05,-.2,-2.4,.11,.18,.11)
+  }else if(kind==='macaw'){
+    const red=0xe73921
+    oval(red,0,0,0,.67,1,.68,.42)
+    oval(red,0,1,.42,.64,.65,.61)
+    oval(cream,0,.94,1,.32,.35,.35)
+    oval(ink,0,.71,1.19,.22,.2,.17)
+    curve(0x69442c,.14,[-1.4,-1,0],[0,-.96,.12],[1.4,-1,.24])
+    for(const s of sides){
+      oval(cream,s*.42,1,.82,.19,.29,.23)
+      eye(s*.5,1.06,.97)
+      oval(0x115caa,s*.2,-1,-.96,.18,1.42,.13,.72)
+      oval(0x1676bb,s*.56,-.28,-.29,.23,.92,.41,.69)
+      oval(0xffbb12,s*.59,.06,-.09,.25,.62,.45,.69)
+      oval(red,s*.61,.31,.12,.25,.47,.39,.69)
+      for(const dx of [-.1,.1]) oval(ink,s*.29+dx,-.88,.21,.067,.14,.19)
+    }
+  }else{
+    const pink=0xff8885
+    oval(pink,0,0,-.3,.55,.56,1.06)
+    curve(pink,.14,[0,.02,.48],[0,.45,1.06],[0,1.36,.6],[0,1.74,.87])
+    oval(pink,0,1.72,.97,.31,.34,.4)
+    oval(cream,0,1.57,1.34,.19,.19,.31,-.4)
+    oval(ink,0,1.39,1.58,.14,.24,.14,-.44)
+    for(const s of sides){
+      eye(s*.255,1.77,1.14)
+      oval(0xff625c,s*.39,.04,-.45,.23,.43,.87)
+      curve(0xeb766b,.048,[s*.19,-.4,-.26],[s*.19,-1.22,-.4],[s*.19,-2,-.26])
+      oval(pink,s*.19,-2,-.13,.13,.05,.23)
+    }
+  }
+  return root
+}
+const models=new Map()
+let active,output,drag,angle=.85
+function selectModel(){
+  if(!output)return
+  if(active)studio.remove(active)
+  const kind=portrait.dataset.species
+  if(!models.has(kind))models.set(kind,sculpt(kind))
+  active=models.get(kind)
+  studio.add(active)
+  angle=.85
+  paint()
+}
+function paint(){
+  if(!active||viewer.hidden)return
+  const w=viewer.clientWidth,h=viewer.clientHeight
+  if(!w||!h)return
+  if(viewer.width!==w||viewer.height!==h)output.setSize(w,h,false)
+  lens.aspect=w/h
+  lens.zoom=Math.min(1,lens.aspect)
+  lens.updateProjectionMatrix()
+  active.rotation.y=angle+(reduced.matches?0:scrollY/innerHeight*Math.PI*2)
+  output.render(studio,lens)
+}
+toggle.hidden=false
+toggle.onclick=()=>{
+  if(!output)output=new T.WebGLRenderer({canvas:viewer,alpha:true,antialias:true})
+  viewer.hidden=!viewer.hidden
+  portrait.hidden=!viewer.hidden
+  toggle.textContent=viewer.hidden?'◇ View in 3D':'↔ Drag to rotate · Exit 3D'
+  selectModel()
+}
+viewer.onpointerdown=e=>{viewer.setPointerCapture(e.pointerId);drag=e.clientX}
+viewer.onlostpointercapture=()=>{drag=undefined}
+viewer.onpointermove=e=>{
+  if(drag===undefined)return
+  angle+=(e.clientX-drag)*.015
+  drag=e.clientX
+  paint()
+}
+viewer.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    angle+=e.key==='ArrowLeft'?-.25:.25
+    paint()
+  }
+}
+window.addEventListener('species',selectModel)
+window.addEventListener('scroll',paint,{passive:true})
+window.addEventListener('resize',paint)
