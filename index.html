@@ -7,71 +7,62 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="stage"><main>
-  <div class="garden"><img src="assets/leaves.webp" alt=""><canvas aria-hidden="true"></canvas></div>
-  <script type="module" src="garden.js"></script>
-  <a class="logo" href="#home"><i></i>Dehiwala Zoo</a>
-  <div class="animal">
-    <img id="portrait" alt="Asian elephant" src="assets/elephant.webp">
-    <canvas id="model" aria-label="Rotate animal with arrow keys or drag" tabindex="0" hidden></canvas>
-    <button id="toggle" hidden>◇ View in 3D</button>
-  </div>
-  <nav aria-label="Wildlife trail">
-    <a href="#home">Elephant</a><a href="#leopard">Leopard</a><a href="#macaw">Macaw</a><a href="#flamingo">Flamingo</a><a href="#visit">Visit</a>
-  </nav>
-  <section aria-live="polite">
-    <small>01 / 04 · Asian elephant</small>
-    <h1>Dehiwala<strong>Zoological Gardens</strong></h1>
-    <p>Follow a wildlife trail through Dehiwala, Sri Lanka. Start with the Asian elephant, whose trunk can lift a log or pick up a single leaf.</p>
-    <a class="action" href="#leopard">Explore the trail →</a>
+<main id="home">
+<div class="intro">
+  <div class="track"><div class="float"><img src="assets/elephant.webp" alt="Asian elephant"></div></div>
+  <header>
+    <div class="brand"><i></i> Dehiwala Zoo</div>
+    <small>Sri Lanka &nbsp; / &nbsp; Since 1936</small>
+    <h1>Dehiwala</h1>
+    <b>Zoological Gardens</b>
+    <a href="#elephant">Scroll to explore ↓</a>
+  </header>
+  <section id="elephant" class="wild">
+    <figure></figure>
+    <article><small>01 / 04 · Grasslands & forests</small><h2>Asian<br>Elephant</h2>
+    <p>An elephant can lift a log or pick up a single leaf with its trunk. Watch the tip curl as it reaches for food.</p><button data-kind="elephant" hidden>◇ View in 3D</button></article>
   </section>
-  <div class="rain" aria-hidden="true"></div>
-<a class="next" href="#leopard">Scroll ↓</a></main>
 </div>
+<div class="band" aria-hidden="true"><div>WILD ENCOUNTERS ✳ WILD ENCOUNTERS ✳ WILD ENCOUNTERS ✳ WILD ENCOUNTERS ✳ WILD ENCOUNTERS ✳ WILD ENCOUNTERS ✳ </div></div>
+  <section id="leopard" class="wild">
+    <figure><img src="assets/leopard.webp" alt="Sri Lankan Leopard"></figure>
+    <article><small>02 / 04 · Forests & scrub</small><h2>Sri Lankan<br>Leopard</h2>
+    <p>Look closely at the dark rosettes on its coat. Each leopard has a unique pattern that helps researchers identify it in camera trap photos.</p><button data-kind="leopard" hidden>◇ View in 3D</button></article>
+  </section>
+<div class="band" aria-hidden="true"><div>INTO THE CANOPY ✳ INTO THE CANOPY ✳ INTO THE CANOPY ✳ INTO THE CANOPY ✳ INTO THE CANOPY ✳ INTO THE CANOPY ✳ </div></div>
+  <section id="macaw" class="wild">
+    <figure><img src="assets/macaw.webp" alt="Scarlet Macaw"></figure>
+    <article><small>03 / 04 · Rainforest canopy</small><h2>Scarlet<br>Macaw</h2>
+    <p>Two toes point forward and two point back. This grip lets a macaw hold a nut in one foot while it cracks the shell with its curved beak.</p><button data-kind="macaw" hidden>◇ View in 3D</button></article>
+  </section>
+<div class="band" aria-hidden="true"><div>WETLAND WONDERS ✳ WETLAND WONDERS ✳ WETLAND WONDERS ✳ WETLAND WONDERS ✳ WETLAND WONDERS ✳ WETLAND WONDERS ✳ </div></div>
+  <section id="flamingo" class="wild">
+    <figure><img src="assets/flamingo.webp" alt="Greater Flamingo"></figure>
+    <article><small>04 / 04 · Shallow wetlands</small><h2>Greater<br>Flamingo</h2>
+    <p>A flamingo feeds with its bill upside down. Its tongue pumps water through tiny filters that trap algae and small crustaceans.</p><button data-kind="flamingo" hidden>◇ View in 3D</button></article>
+  </section>
+<section id="visit">
+  <div class="garden"><img src="assets/leaves.webp" alt=""><canvas aria-hidden="true"></canvas></div>
+  <article><small>Dehiwala-Mount Lavinia · Sri Lanka</small><h2>Plan your visit</h2>
+  <p>Dehiwala became a national zoo in July 1936. Follow the shaded paths to the walk-through aviaries, butterfly garden, aquarium and natural history museum.</p>
+  <p>120 Galvihara Road, Dehiwala-Mount Lavinia</p>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dehiwala+Zoological+Gardens+Sri+Lanka">Directions ↗</a>
+  <a href="https://nationalzoo.gov.lk/">Hours &amp; tickets ↗</a>
+  </article>
+</section>
+</main>
+<div class="rain" aria-hidden="true"></div>
+<dialog aria-label="Animal in 3D">
+  <canvas id="model" aria-label="Drag or use arrow keys to rotate" tabindex="0" hidden></canvas>
+  <button id="toggle">Close</button>
+</dialog>
+<script type="module" src="garden.js"></script>
 <script>
-const section = document.querySelector('section')
-const home = section.innerHTML
-const pages = {
-  leopard: ['02 / 04 · Forests & scrub','Sri Lankan','Leopard','Look closely at the dark rosettes on its coat. Each leopard has a unique pattern that helps researchers identify it in camera trap photos.', 'Meet the macaw →','macaw'],
-  macaw: ['03 / 04 · Rainforest canopy','Scarlet','Macaw','Two toes point forward and two point back. This grip lets a macaw hold a nut in one foot while it cracks the shell with its curved beak.', 'Meet the flamingo →','flamingo'],
-  flamingo: ['04 / 04 · Shallow wetlands','Greater','Flamingo','A flamingo feeds with its bill upside down. Its tongue pumps water through tiny filters that trap algae and small crustaceans.', 'Plan your visit →','visit'],
-  visit: ['Dehiwala · Sri Lanka','Plan your','Visit','Find the entrance on Anagarika Dharmapala Mawatha, Dehiwala. Check current hours and ticket prices with the zoo before travelling.', 'Get directions ↗','https://www.google.com/maps/dir/?api=1&destination=Dehiwala+Zoological+Gardens+Sri+Lanka']
-}
-const keys = ['home',...Object.keys(pages)]
-const stage = document.querySelector('.stage')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-let current = -1
-function render(index) {
-  if (current === index) return
-  current = index
-  const animal = ['elephant','leopard','macaw','flamingo','elephant'][index]
-  const portrait = document.querySelector('#portrait')
-  portrait.src = 'assets/' + animal + '.webp'
-  portrait.alt = animal
-  portrait.dataset.species = animal
-  window.dispatchEvent(new Event('species'))
-  if (!motion.matches) portrait.animate([{opacity:0,translate:'-10% 5%'},{opacity:1,translate:'0 0'}],{duration:550})
-  const key = keys[index]
-  const next = document.querySelector('.next')
-  next.href = '#' + keys[(index+1)%keys.length]
-  next.textContent = index===4 ? 'Top ↑' : 'Scroll ↓'
-  if (!motion.matches) section.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:420})
-  section.innerHTML = home
-  if (pages[key]) {
-    const [label,title,bold,copy,action,target] = pages[key]
-    section.querySelector('small').textContent = label
-    section.querySelector('h1').innerHTML = title + '<strong>' + bold + '</strong>'
-    section.querySelector('p').textContent = copy
-    const link = section.querySelector('a')
-    link.textContent = action
-    link.href = target.startsWith('https:') ? target : '#' + target
-  }
-  document.querySelectorAll('nav a').forEach(link => {
-    if (link.hash === '#' + key) link.setAttribute('aria-current','page')
-    else link.removeAttribute('aria-current')
-  })
-}
-
+const hero = document.querySelector('header')
+const floating = document.querySelector('.float img')
+const stories = document.querySelectorAll('.wild')
+const bands = document.querySelectorAll('.band div')
 const rain = document.querySelector('.rain')
 const leaves = Array.from({length:20},(_,i)=>{
   const leaf = document.createElement('span')
@@ -83,7 +74,18 @@ const leaves = Array.from({length:20},(_,i)=>{
 })
 function updateScroll(){
   const progress = Math.min(4,Math.max(0,scrollY*4/(document.documentElement.scrollHeight-innerHeight)))
-  render(Math.round(progress))
+  const travel = Math.min(1,Math.max(0,scrollY/hero.offsetHeight))
+  const mobile = matchMedia('(max-aspect-ratio:1/1)').matches
+  floating.style.transform = motion.matches ? 'none' :
+    `translate(${mobile?0:-24*travel}vw,${mobile?-24*travel:0}svh) scale(${1+travel*.18}) rotate(${-6*Math.sin(travel*Math.PI)}deg)`
+  stories.forEach((story,i)=>{
+    const offset = Math.max(0,Math.min(1,story.getBoundingClientRect().top/innerHeight))
+    story.style.setProperty('--slide',motion.matches?0:offset*offset*(i%2?-1:1))
+  })
+  bands.forEach((band,i)=>{
+    const t = band.getBoundingClientRect().top/innerHeight
+    band.style.transform = motion.matches?'none':`translateX(${-95+(i%2?1:-1)*65*t}vw)`
+  })
   if (!motion.matches) {
     rain.style.opacity = Math.min(1,progress*8)
     leaves.forEach((leaf,i)=>{
@@ -92,26 +94,11 @@ function updateScroll(){
       leaf.style.transform = `translate3d(${sway*2}vw,${t*130-15}dvh,0) rotate(${i*53+t*410}deg) rotateY(${sway*72}deg)`
     })
   }
-  stage.style.setProperty('--zoom',motion.matches?1:1+.12*Math.sin(progress*Math.PI)**2)
 }
-function navigate(smooth){
-  const index = Math.max(0,keys.indexOf(location.hash.slice(1)))
-  scrollTo({top:index*(document.documentElement.scrollHeight-innerHeight)/4,behavior:smooth && !motion.matches?'smooth':'instant'})
-  updateScroll()
-}
-document.addEventListener('click',event=>{
-  const link = event.target.closest('a[href^="#"]')
-  if (!link || event.ctrlKey || event.metaKey) return
-  event.preventDefault()
-  if (location.hash !== link.hash) history.pushState(null,'',link.hash)
-  navigate(true)
-})
-window.addEventListener('popstate',()=>navigate(false))
 window.addEventListener('scroll',updateScroll,{passive:true})
 window.addEventListener('resize',updateScroll)
 motion.addEventListener('change',updateScroll)
-history.scrollRestoration='manual'
-navigate(false)
+updateScroll()
 </script>
 </body>
 </html>

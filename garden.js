@@ -100,7 +100,7 @@ function draw(time){
     const breeze=reduced.matches?0:Math.sin(time*.0013+i)*.045
     group.rotation.set(.22*y+breeze,.48*x+breeze,angle+breeze-.11*x+.35*pulse)
   })
-  renderer.render(scene,camera)
+  if(reduced.matches || card.getBoundingClientRect().top<innerHeight)renderer.render(scene,camera)
 }
 function start(){
   renderer.setAnimationLoop(reduced.matches?null:draw)
@@ -112,7 +112,8 @@ start()
 // Small sculpted wildlife models. Local +Z points toward the animal's nose.
 const viewer=document.querySelector('#model')
 const toggle=document.querySelector('#toggle')
-const portrait=document.querySelector('#portrait')
+const modal=document.querySelector('dialog')
+let kind
 const studio=new T.Scene()
 const lens=new T.PerspectiveCamera(36,1,.1,100)
 lens.position.set(0,.45,8)
@@ -226,7 +227,7 @@ let active,output,drag,angle=.85
 function selectModel(){
   if(!output)return
   if(active)studio.remove(active)
-  const kind=portrait.dataset.species
+
   if(!models.has(kind))models.set(kind,sculpt(kind))
   active=models.get(kind)
   studio.add(active)
@@ -244,14 +245,19 @@ function paint(){
   active.rotation.y=angle+(reduced.matches?0:scrollY/innerHeight*Math.PI*2)
   output.render(studio,lens)
 }
-toggle.hidden=false
-toggle.onclick=()=>{
-  if(!output)output=new T.WebGLRenderer({canvas:viewer,alpha:true,antialias:true})
-  viewer.hidden=!viewer.hidden
-  portrait.hidden=!viewer.hidden
-  toggle.textContent=viewer.hidden?'◇ View in 3D':'↔ Drag to rotate · Exit 3D'
-  selectModel()
+for(const button of document.querySelectorAll('[data-kind]')){
+  button.hidden=false
+  button.onclick=()=>{
+    kind=button.dataset.kind
+    if(!output)output=new T.WebGLRenderer({canvas:viewer,alpha:true,antialias:true})
+    modal.showModal()
+    viewer.hidden=false
+    viewer.focus()
+    selectModel()
+  }
 }
+toggle.onclick=()=>modal.close()
+modal.onclose=()=>{viewer.hidden=true}
 viewer.onpointerdown=e=>{viewer.setPointerCapture(e.pointerId);drag=e.clientX}
 viewer.onlostpointercapture=()=>{drag=undefined}
 viewer.onpointermove=e=>{
@@ -266,6 +272,6 @@ viewer.onkeydown=e=>{
     paint()
   }
 }
-window.addEventListener('species',selectModel)
+
 window.addEventListener('scroll',paint,{passive:true})
 window.addEventListener('resize',paint)
