@@ -1,0 +1,54 @@
+@font-face{font-family:Poppins;src:url(assets/300.woff2);font-weight:300}
+@font-face{font-family:Poppins;src:url(assets/400.woff2);font-weight:400}
+@font-face{font-family:Poppins;src:url(assets/600.woff2);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#333;color:#858585;font:400 1vw Poppins;display:grid;place-content:center;position:relative;padding:4vw 0 7.3vw}
+main{position:relative;width:71.12vw;aspect-ratio:533.37/359.23;background:white;border-radius:2.05vw;overflow:hidden;box-shadow:0 .55vw 2vw #000a}
+img{position:absolute;width:57.69%;height:100%}
+a{text-decoration:none;color:inherit}
+.logo,nav,section,.dots{position:absolute}
+.logo{left:4.2%;top:4.25%;display:flex;align-items:center;gap:.67vw;font-size:1.048vw;font-weight:600;color:white}
+i{width:.85vw;height:.85vw;background:white;transform:rotate(45deg);margin:0 .76vw 0 .16vw;box-shadow:.42vw -.42vw white}
+nav{left:63.85%;right:4.1%;top:4.58%;display:flex;justify-content:space-between;text-transform:uppercase;font-size:.599vw;letter-spacing:.12vw}
+nav a{padding:1em 0;margin:-1em 0}
+nav a:hover,nav [aria-current]{color:#4a0082;font-weight:600}
+section{left:57.88%;top:25.2%;width:42%;height:60%}
+small,h1,p,.action{position:absolute;margin:0}
+small{font-size:1.048vw;left:.14vw}
+h1{top:15.4%;font-size:3.2vw;line-height:1.125;font-weight:300}
+strong{display:block;font-weight:600}
+p{top:51.3%;font-size:1.022vw;line-height:1.5;width:86%}
+.action{top:80.6%;display:grid;place-items:center;padding:0 .9vw;height:2.26vw;font-size:.852vw;background:#4a0082;color:white;border-radius:2em;box-shadow:0 .17vw .9vw #0005;font-weight:600}
+.action:hover{background:#7100a1}
+.dots{left:57.44%;bottom:3.45%;display:flex}
+.dots a{width:2.15vw;height:2.15vw;display:grid;place-items:center}
+.dots a:before{content:'';width:.69vw;height:.69vw;border-radius:50%;background:#ccc}
+.dots a:hover:before,.dots [aria-current]:before{background:#4a0082}
+footer{position:absolute;bottom:2.5vw;width:100%;display:flex;align-items:center;justify-content:center;font-size:1.75vw;color:white}
+svg{width:2.3vw;margin:0 .3vw}
+@media(max-width:900px){
+body{padding:5vw 0 14vw}
+main{width:91vw;aspect-ratio:auto;border-radius:4vw}
+img{position:relative;display:block;width:100%;height:40svh;object-fit:cover;object-position:left top;mask-image:linear-gradient(black 85%,transparent)}
+.logo{top:4vw;left:5vw;font-size:3vw;gap:2vw}
+i{transform:scale(2.6) rotate(45deg);margin-right:3vw}
+nav,section,.dots,small,h1,p,.action{position:static}
+nav{margin:3vw 5vw 6vw;font-size:2.25vw}
+section{margin:auto;width:80%;height:auto}
+small,p{font-size:3.45vw;width:100%}
+h1{font-size:8vw;margin:3vw 0 4vw}
+.action{width:max-content;margin:5vw 0 2vw;font-size:3vw;height:10vw;padding:0 5vw}
+.dots{justify-content:center;padding-bottom:2vw}
+.dots a{width:11vw;height:11vw}
+.dots a:before{width:2vw;height:2vw}
+footer{font-size:3vw;bottom:4vw}
+svg{width:4vw}
+}
+body{perspective:140vw}
+.garden{transform:perspective(120vw) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.garden{position:absolute;inset:0;pointer-events:none}
+canvas{position:absolute;left:0;top:0;width:57.69%;height:100%}
+@media(max-width:900px){
+.garden{position:relative;overflow:hidden}
+canvas{width:100%;height:auto;mask-image:linear-gradient(black 85%,transparent);max-height:100%}
+}
